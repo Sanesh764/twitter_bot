@@ -1,0 +1,28 @@
+{
+  "name": "ai-twitter-bot",
+  "version": "1.0.0",
+  "description": "AI-powered Twitter bot that posts tweets with AI-generated text and Unsplash images",
+  "main": "tweetBot.js",
+  "scripts": {
+    "start": "node tweetBot.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "twitter",
+    "bot",
+    "ai",
+    "openai",
+    "unsplash",
+    "automation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "axios": "^1.6.2",
+    "dotenv": "^16.3.1",
+    "node-cron": "^3.0.3",
+    "openai": "^4.20.1",
+    "twitter-api-v2": "^1.15.1"
+  }
+}
