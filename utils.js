@@ -72,7 +72,10 @@ function isExpectedFallbackError(error) {
   const message = error.message || '';
   return message.includes('404') || 
          message.includes('not found') || 
-         message.includes('Not Found');
+         message.includes('Not Found') ||
+         message.includes('429') ||
+         message.includes('quota') ||
+         message.includes('rate limit');
 }
 
 module.exports = {

@@ -28,7 +28,7 @@ const CONFIG = {
   },
   
   // Model names (try in order)
-  geminiModels: ['gemini-1.5-flash', 'gemini-pro'],
+  geminiModels: ['gemini-2.0-flash', 'gemini-2.0-flash-lite'],
   
   // Test mode identifier
   testModeId: 'test-tweet-id'

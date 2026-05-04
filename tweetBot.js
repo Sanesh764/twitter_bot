@@ -159,8 +159,16 @@ async function postTweet(tweetText, imagePath, photographer, unsplashLink) {
     logger.error('Error posting tweet:');
     logger.error('Error message:', error.message);
     if (error.code) logger.error('Error code:', error.code);
-    if (error.data) logger.error('Error data:', JSON.stringify(error.data, null, 2));
-    if (error.response) logger.error('Error response:', JSON.stringify(error.response, null, 2));
+    if (error.data) {
+      try {
+        logger.error('Error data:', JSON.stringify(error.data, null, 2));
+      } catch (_) {
+        logger.error('Error data:', String(error.data));
+      }
+    }
+    if (error.response && error.response.status) {
+      logger.error('Response status:', error.response.status);
+    }
     throw error;
   }
 }
@@ -214,7 +222,7 @@ async function generateAndPostTweet(topic = '', style = CONFIG.tweet.defaultStyl
     return tweetData;
   } catch (error) {
     logger.error('\n❌ Error in generate and post tweet process:');
-    logger.error('Error type:', error.constructor.name);
+    logger.error('Error type:', error.constructor ? error.constructor.name : 'Unknown');
     logger.error('Error message:', error.message);
 
     // Cleanup on error
@@ -240,7 +248,7 @@ async function runBot() {
     await generateAndPostTweet('', CONFIG.tweet.defaultStyle);
     return true;
   } catch (error) {
-    logger.error('Bot execution failed:', error);
+    logger.error('Bot execution failed:', error.message);
     return false;
   }
 }
