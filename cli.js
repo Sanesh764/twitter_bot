@@ -11,7 +11,7 @@ const readlineInterface = readline.createInterface({
 /**
  * Display interactive menu and handle user choices
  */
-function showMenu() {
+function showMenu(){
     console.log('\n===== AI Twitter Bot Menu =====');
     console.log('1. Post a tweet immediately');
     console.log('2. Schedule tweets');
@@ -53,7 +53,7 @@ function showMenu() {
 }
 
 /**
- * Display scheduling options menu
+ * Display scheduling options menu and
  */
 function showScheduleMenu() {
     console.log('\n===== Schedule Options =====');
